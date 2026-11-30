@@ -1,5 +1,9 @@
 # A股无人值守智能投研 Agent
 
+[![tests](https://github.com/cry1341184939/a-stock-agent-showcase/actions/workflows/tests.yml/badge.svg)](https://github.com/cry1341184939/a-stock-agent-showcase/actions/workflows/tests.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+![Python](https://img.shields.io/badge/Python-3.10%2B-blue)
+
 这是一个从真实个人投研工作流中提炼出的 **Agent 工程能力展示仓**，重点展示在模型输出不可靠、工具可能失败、长任务可能中断的前提下，如何把 Agent 做到可恢复、可验证、可审计和可控制副作用。
 
 > 本仓库是脱敏后的工程展示版本，不包含交易账号、微信身份、真实账本、行情数据库、模型 Key、自动化配置或可直接实盘的交易策略。它不是可直接用于交易的发行版。
