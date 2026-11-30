@@ -172,6 +172,8 @@ docs/                架构、安全、评测与设计取舍
 
 ## 许可证与致谢
 
+本仓自有代码采用 MIT License，版权归 `钟明` 所有，详见 [LICENSE](LICENSE)。
+
 Hermes Agent 由 Nous Research 提供，采用 MIT License。本仓不分发其上游源码，归属说明见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
 
 ## 延伸阅读
