@@ -1,0 +1,52 @@
+# AStock Hermes 隔离 profile。凭据只放 HERMES_HOME/.env，不写入本文件。
+model:
+  provider: custom
+  default: "cn:deepseek-v4.1-flash"
+  base_url: "http://127.0.0.1:7863/v1"
+  key_env: "A_STOCK_MODEL_API_KEY"
+  api_mode: "chat_completions"
+  streaming: true
+
+agent:
+  reasoning_effort: "low"
+  max_turns: 16
+  verify_on_stop: false
+
+# API server 只能看到 AStock 只读工具；terminal/file/browser 等不进入模型目录。
+platform_toolsets:
+  api_server:
+    - astock_readonly
+
+plugins:
+  enabled:
+    - astock-readonly
+  entries:
+    astock-readonly:
+      allow_tool_override: false
+
+gateway:
+  platforms:
+    api_server:
+      enabled: true
+      host: "127.0.0.1"
+      port: 8767
+      model_name: "hermes-agent"
+      max_concurrent_runs: 2
+      tool_progress_events: true
+      history_tool_output_max_chars: 50000
+
+# 不使用 --yolo，也不要把 approvals.mode 改成 off。
+approvals:
+  mode: manual
+  timeout: 300
+  cron_mode: deny
+  single_query_mode: deny
+  unattended_mode: deny
+  mcp_reload_confirm: true
+  destructive_slash_confirm: true
+
+cron:
+  enabled: false
+
+security:
+  allow_lazy_installs: false

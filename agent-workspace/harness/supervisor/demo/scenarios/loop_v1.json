@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "scenario_id": "loop_v1",
+  "title": "Super-Agent 循环暂停",
+  "goal": "演示副 Agent 重复调用后由监工暂停",
+  "parent_capabilities": [
+    {"capability": "workspace.read", "resource_scope": "*"}
+  ],
+  "parent_tools": ["fake.progress"],
+  "nodes": [
+    {
+      "node_id": "research_loop",
+      "agent_id": "fake_loop_agent",
+      "objective": "模拟重复下载视频",
+      "depends_on": [],
+      "required_artifacts": [],
+      "capabilities": [
+        {"capability": "workspace.read", "resource_scope": "*"}
+      ],
+      "allowed_tools": ["fake.progress"],
+      "risk_class": "read_only"
+    }
+  ]
+}

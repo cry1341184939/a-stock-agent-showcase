@@ -1,0 +1,14 @@
+{
+  "account_id": "demo-account",
+  "cash": 10000.0,
+  "positions": [
+    {
+      "code": "000001",
+      "name": "示例股票",
+      "shares": 100,
+      "available_shares": 100,
+      "avg_cost": 10.0
+    }
+  ],
+  "disclaimer": "全部数据为虚构演示，不构成任何投资建议"
+}

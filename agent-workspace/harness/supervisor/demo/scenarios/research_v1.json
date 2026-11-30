@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "scenario_id": "research_v1",
+  "title": "Research Agent 沙箱分析",
+  "goal": "读取研究库和最新梯队并生成观察候选",
+  "parent_capabilities": [
+    {"capability": "research.read", "resource_scope": "*"},
+    {"capability": "research.sandbox.write", "resource_scope": "research_sandbox.db"}
+  ],
+  "parent_tools": ["research.snapshot.read"],
+  "nodes": [
+    {
+      "node_id": "research_candidate",
+      "agent_id": "research_agent",
+      "task_type": "research_snapshot",
+      "objective": "汇总研究库并生成观察候选",
+      "depends_on": [],
+      "required_artifacts": ["research_candidate"],
+      "capabilities": [
+        {"capability": "research.read", "resource_scope": "*"},
+        {"capability": "research.sandbox.write", "resource_scope": "research_sandbox.db"}
+      ],
+      "allowed_tools": ["research.snapshot.read"],
+      "risk_class": "sandbox_write_pause_on_unknown"
+    }
+  ]
+}

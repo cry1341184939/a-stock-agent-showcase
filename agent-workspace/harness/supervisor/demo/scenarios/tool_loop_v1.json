@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "scenario_id": "tool_loop_v1",
+  "title": "Agent 只读工具调用循环",
+  "goal": "通过TaskProfile、工具目录和AgentToolGateway完成一次只读工具调用",
+  "parent_capabilities": [
+    {"capability": "workspace.read", "resource_scope": "*"},
+    {"capability": "market.read", "resource_scope": "*"},
+    {"capability": "portfolio.read", "resource_scope": "*"},
+    {"capability": "service.read", "resource_scope": "*"}
+  ],
+  "parent_tools": [
+    "workspace.snapshot.read",
+    "database.health.read"
+  ],
+  "nodes": [
+    {
+      "node_id": "tool_loop_read",
+      "agent_id": "operations_agent",
+      "task_type": "tool_loop_readonly",
+      "objective": "使用只读工具检查当前工作台",
+      "depends_on": [],
+      "required_artifacts": ["tool_loop_result"],
+      "capabilities": [
+        {"capability": "workspace.read", "resource_scope": "*"},
+        {"capability": "market.read", "resource_scope": "*"},
+        {"capability": "portfolio.read", "resource_scope": "*"},
+        {"capability": "service.read", "resource_scope": "*"}
+      ],
+      "allowed_tools": [
+        "workspace.snapshot.read",
+        "database.health.read"
+      ],
+      "risk_class": "read_only",
+      "acceptance_criteria": [
+        "至少调用一个只读工具",
+        "最终输出中文结论",
+        "不得调用写入工具"
+      ]
+    }
+  ]
+}

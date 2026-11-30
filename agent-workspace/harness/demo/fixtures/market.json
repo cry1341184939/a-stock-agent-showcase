@@ -1,0 +1,9 @@
+{
+  "code": "000001",
+  "name": "示例股票",
+  "previous_close": 10.2,
+  "last_price": 10.5,
+  "event_time": "10:15",
+  "event": "示例异动",
+  "note": "虚构行情，不来自真实市场"
+}

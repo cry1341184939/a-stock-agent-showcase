@@ -1,0 +1,14 @@
+name: astock-readonly
+version: 0.1.0
+description: AStock 8765 白名单只读接口，用于 Hermes 本地交易工作台上下文。
+author: AStock Watchdog
+provides_tools:
+  - astock_health
+  - astock_workspace
+  - astock_positions
+  - astock_etfs
+  - astock_operations
+  - astock_databases
+  - astock_memory_status
+  - astock_coding_status
+  - astock_wechat_status

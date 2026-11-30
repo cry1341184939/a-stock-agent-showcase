@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "scenario_id": "operations_v1",
+  "title": "Operations Agent 只读巡检",
+  "goal": "读取当前工作台状态并生成只读巡检摘要",
+  "parent_capabilities": [
+    {"capability": "workspace.read", "resource_scope": "*"},
+    {"capability": "market.read", "resource_scope": "*"},
+    {"capability": "portfolio.read", "resource_scope": "*"},
+    {"capability": "service.read", "resource_scope": "*"}
+  ],
+  "parent_tools": [
+    "workspace.snapshot.read",
+    "database.health.read"
+  ],
+  "nodes": [
+    {
+      "node_id": "operations_read",
+      "agent_id": "operations_agent",
+      "objective": "汇总持仓、ETF、事件、微信和数据库健康",
+      "depends_on": [],
+      "required_artifacts": ["operations_snapshot"],
+      "capabilities": [
+        {"capability": "workspace.read", "resource_scope": "*"},
+        {"capability": "market.read", "resource_scope": "*"},
+        {"capability": "portfolio.read", "resource_scope": "*"},
+        {"capability": "service.read", "resource_scope": "*"}
+      ],
+      "allowed_tools": [
+        "workspace.snapshot.read",
+        "database.health.read"
+      ],
+      "risk_class": "read_only"
+    }
+  ]
+}

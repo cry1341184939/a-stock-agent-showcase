@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "scenario_id": "repair_loop_v1",
+  "title": "Repair Agent 诊断与独立验收",
+  "goal": "诊断维修Incident、生成冻结维修包并独立验收",
+  "parent_capabilities": [
+    {"capability": "service.read", "resource_scope": "*"},
+    {"capability": "repair.read", "resource_scope": "*"},
+    {"capability": "repair.incident.read", "resource_scope": "*"},
+    {"capability": "repair.incident.write", "resource_scope": "*"},
+    {"capability": "repair.sandbox.write", "resource_scope": "repair_runs/*"},
+    {"capability": "repair.plan.write", "resource_scope": "repair_runs/*"},
+    {"capability": "repair.verification.write", "resource_scope": "repair_runs/*"},
+    {"capability": "workspace.read", "resource_scope": "*"},
+    {"capability": "research.read", "resource_scope": "*"}
+  ],
+  "parent_tools": [
+    "repair.process.inspect",
+    "repair.port.inspect",
+    "repair.api.read",
+    "repair.log.read",
+    "repair.db.read",
+    "repair.config.read",
+    "repair.scheduler.read",
+    "repair.wechat.read",
+    "repair.sandbox.run",
+    "workspace.snapshot.read"
+  ],
+  "nodes": [
+    {
+      "node_id": "diagnosis",
+      "agent_id": "repair_agent",
+      "task_type": "repair_diagnose",
+      "objective": "诊断故障并生成冻结维修包",
+      "depends_on": [],
+      "required_artifacts": ["repair_plan"],
+      "risk_class": "sandbox"
+    },
+    {
+      "node_id": "verification",
+      "agent_id": "repair_verification_agent",
+      "task_type": "repair_verification",
+      "objective": "独立复现、测试和验收维修包",
+      "depends_on": ["diagnosis"],
+      "required_artifacts": ["repair_verification_report"],
+      "risk_class": "read_only"
+    },
+    {
+      "node_id": "summary",
+      "agent_id": "main_agent",
+      "task_type": "repair_summary",
+      "objective": "汇总维修候选与验收结论",
+      "depends_on": ["diagnosis", "verification"],
+      "required_artifacts": ["document_result"],
+      "risk_class": "read_only"
+    }
+  ]
+}

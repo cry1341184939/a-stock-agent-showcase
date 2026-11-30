@@ -1,0 +1,10 @@
+name: astock-coding
+version: 0.1.0
+description: AStock Mission-scoped Hermes coding bridge.
+author: AStock Watchdog
+provides_tools:
+  - coding_read
+  - coding_search
+  - coding_apply_edits
+  - coding_run_tests
+  - coding_collect_diff

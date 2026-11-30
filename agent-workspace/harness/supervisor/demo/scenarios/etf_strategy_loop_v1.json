@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "scenario_id": "etf_strategy_loop_v1",
+  "title": "ETF 策略 Agent 观察闭环",
+  "goal": "读取ETF行情与持仓，生成只读观察候选并独立验收",
+  "parent_capabilities": [
+    {"capability": "market.read", "resource_scope": "*"},
+    {"capability": "research.read", "resource_scope": "*"},
+    {"capability": "strategy.candidate.write", "resource_scope": "strategy_sandbox/*"}
+  ],
+  "parent_tools": [
+    "etf.candidate.write",
+    "etf.verify"
+  ],
+  "nodes": [
+    {
+      "node_id": "etf_candidate",
+      "agent_id": "etf_strategy_agent",
+      "task_type": "etf_strategy_candidate",
+      "objective": "读取ETF行情与持仓并生成观察候选",
+      "depends_on": [],
+      "required_artifacts": ["strategy_candidate"],
+      "capabilities": [
+        {"capability": "market.read", "resource_scope": "*"},
+        {"capability": "research.read", "resource_scope": "*"},
+        {"capability": "strategy.candidate.write", "resource_scope": "strategy_sandbox/*"}
+      ],
+      "allowed_tools": ["etf.candidate.write"],
+      "risk_class": "sandbox"
+    },
+    {
+      "node_id": "etf_verification",
+      "agent_id": "etf_verification_agent",
+      "task_type": "etf_strategy_verification",
+      "objective": "独立验收ETF观察候选边界",
+      "depends_on": ["etf_candidate"],
+      "required_artifacts": ["verification_report"],
+      "capabilities": [
+        {"capability": "market.read", "resource_scope": "*"},
+        {"capability": "research.read", "resource_scope": "*"},
+        {"capability": "strategy.candidate.write", "resource_scope": "strategy_sandbox/*"}
+      ],
+      "allowed_tools": ["etf.verify"],
+      "risk_class": "read_only"
+    }
+  ]
+}

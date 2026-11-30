@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "scenario_id": "panel_v1",
+  "title": "Panel Agent 候选更新",
+  "goal": "校验Panel快照版本和新鲜度并生成只读更新候选",
+  "parent_capabilities": [
+    {"capability": "workspace.read", "resource_scope": "*"},
+    {"capability": "document.sandbox.write", "resource_scope": "panel_sandbox/*"}
+  ],
+  "parent_tools": [
+    "workspace.snapshot.read",
+    "panel.candidate.write"
+  ],
+  "nodes": [
+    {
+      "node_id": "panel_candidate",
+      "agent_id": "panel_agent",
+      "task_type": "panel_update_candidate",
+      "objective": "检查Panel快照并生成候选",
+      "depends_on": [],
+      "required_artifacts": ["panel_update_candidate"],
+      "capabilities": [
+        {"capability": "workspace.read", "resource_scope": "*"},
+        {"capability": "document.sandbox.write", "resource_scope": "panel_sandbox/*"}
+      ],
+      "allowed_tools": [
+        "workspace.snapshot.read",
+        "panel.candidate.write"
+      ],
+      "risk_class": "sandbox"
+    }
+  ]
+}

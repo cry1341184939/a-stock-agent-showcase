@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "scenario_id": "research_live_v1",
+  "title": "Research Agent 抖音提取与正式入库",
+  "goal": "按用户链接提取抖音证据并正式写入研究库",
+  "parent_capabilities": [
+    {"capability": "research.read", "resource_scope": "*"},
+    {"capability": "research.inbox.write", "resource_scope": "research/inbox/*"},
+    {"capability": "research.sandbox.write", "resource_scope": "research_sandbox.db"}
+  ],
+  "parent_tools": ["research.douyin.extract", "research.evidence.ingest"],
+  "nodes": [
+    {
+      "node_id": "research_live",
+      "agent_id": "research_agent",
+      "task_type": "research_live",
+      "objective": "提取用户提交的抖音证据",
+      "depends_on": [],
+      "required_artifacts": ["research_live_candidate"],
+      "capabilities": [
+        {"capability": "research.read", "resource_scope": "*"},
+        {"capability": "research.inbox.write", "resource_scope": "research/inbox/*"},
+        {"capability": "research.sandbox.write", "resource_scope": "research_sandbox.db"}
+      ],
+      "allowed_tools": ["research.douyin.extract"],
+      "risk_class": "network_and_sandbox",
+      "approval_policy": "confirmed_input_required",
+      "budget": {
+        "max_seconds": 1800,
+        "max_attempts": 1,
+        "max_model_calls": 0,
+        "max_parallel_tools": 1
+      }
+    },
+    {
+      "node_id": "research_ingest",
+      "agent_id": "research_agent",
+      "task_type": "research_ingest",
+      "objective": "把成功提取的视频证据正式写入研究库",
+      "depends_on": ["research_live"],
+      "required_artifacts": ["research_ingest_result"],
+      "capabilities": [
+        {"capability": "research.read", "resource_scope": "*"},
+        {"capability": "research.inbox.write", "resource_scope": "research/inbox/*"},
+        {"capability": "research.sandbox.write", "resource_scope": "research_sandbox.db"}
+      ],
+      "allowed_tools": ["research.evidence.ingest"],
+      "risk_class": "sandbox",
+      "budget": {
+        "max_seconds": 1800,
+        "max_attempts": 1,
+        "max_model_calls": 0,
+        "max_parallel_tools": 1
+      }
+    }
+  ]
+}

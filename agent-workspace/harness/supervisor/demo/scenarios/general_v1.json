@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "scenario_id": "general_v1",
+  "title": "General Agent 文档沙箱",
+  "goal": "只读工作区并生成独立文档沙箱中的Markdown草稿",
+  "parent_capabilities": [
+    {"capability": "workspace.read", "resource_scope": "*"},
+    {"capability": "document.read", "resource_scope": "user_selected/*"},
+    {"capability": "document.sandbox.write", "resource_scope": "general_sandbox/*"}
+  ],
+  "parent_tools": [
+    "workspace.snapshot.read",
+    "document.read",
+    "document.sandbox.write"
+  ],
+  "nodes": [
+    {
+      "node_id": "general_document",
+      "agent_id": "general_agent",
+      "task_type": "general_document",
+      "objective": "读取工作区只读快照并生成文档草稿",
+      "depends_on": [],
+      "required_artifacts": ["document_result"],
+      "capabilities": [
+        {"capability": "workspace.read", "resource_scope": "*"},
+        {"capability": "document.read", "resource_scope": "user_selected/*"},
+        {"capability": "document.sandbox.write", "resource_scope": "general_sandbox/*"}
+      ],
+      "allowed_tools": [
+        "workspace.snapshot.read",
+        "document.read",
+        "document.sandbox.write"
+      ],
+      "risk_class": "sandbox"
+    }
+  ]
+}

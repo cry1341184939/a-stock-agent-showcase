@@ -1,0 +1,11 @@
+mode: demo
+model:
+  base_url: ""
+  api_key: ""
+  name: "demo-agent"
+storage:
+  root: "./demo_runs"
+safety:
+  production_write: false
+  external_network: false
+  approval_mode: "manual"

@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "scenario_id": "simulated_day_v1",
+  "title": "模拟单日",
+  "seed": 42,
+  "stages": [
+    "account_snapshot",
+    "premarket_analysis",
+    "intraday_event_evidence",
+    "policy_dry_run",
+    "close_review"
+  ]
+}

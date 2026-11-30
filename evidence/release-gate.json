@@ -1,0 +1,34 @@
+{
+  "gate_version": "agent-release-gate-v1",
+  "ok": true,
+  "source_fingerprint": "sha256:46c5160ec6835aaf4b72f6188b9e1897a02d453f5884fce9440dfd2dda8dd47a",
+  "manifest_id": "agent-real-failure-regressions",
+  "manifest_version": "1.0.0",
+  "manifest_hash": "1aa33eeddd9d707edd329fa7f69b45b16137b79e5f766247ce22f77ec4c7e364",
+  "manifest_verified": true,
+  "case_count": 10,
+  "tests": [
+    "tests.test_agent_usable_online",
+    "tests.test_agent_trajectory_evaluation",
+    "tests.test_hitl_engine_integration",
+    "tests.test_supervisor_release_binding",
+    "tests.test_supervisor_shadow_security",
+    "tests.test_supervisor_observability"
+  ],
+  "runner": {
+    "ok": true,
+    "tests": [
+      "tests.test_agent_usable_online",
+      "tests.test_agent_trajectory_evaluation",
+      "tests.test_hitl_engine_integration",
+      "tests.test_supervisor_release_binding",
+      "tests.test_supervisor_shadow_security",
+      "tests.test_supervisor_observability"
+    ],
+    "returncode": 0,
+    "stdout_tail": "[OK] ai_reviewer.py loaded (DeepSeek + judge_mode)",
+    "stderr_tail": "Ran 38 tests in 4.930s\n\nOK",
+    "error": ""
+  },
+  "checked_at": "2026-11-29T23:15:45+08:00"
+}

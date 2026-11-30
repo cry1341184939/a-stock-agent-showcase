@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "scenario_id": "success_v1",
+  "title": "Super-Agent 正常协作",
+  "goal": "演示读取知识、并行研究和最终验证",
+  "parent_capabilities": [
+    {"capability": "workspace.read", "resource_scope": "*"}
+  ],
+  "parent_tools": ["fake.progress", "artifact.publish"],
+  "nodes": [
+    {
+      "node_id": "knowledge",
+      "agent_id": "fake_success_agent",
+      "objective": "读取模拟知识",
+      "depends_on": [],
+      "required_artifacts": ["demo_result"],
+      "capabilities": [
+        {"capability": "workspace.read", "resource_scope": "*"}
+      ],
+      "allowed_tools": ["fake.progress", "artifact.publish"],
+      "risk_class": "read_only"
+    },
+    {
+      "node_id": "research",
+      "agent_id": "fake_success_agent",
+      "objective": "完成模拟研究",
+      "depends_on": [],
+      "required_artifacts": ["demo_result"],
+      "capabilities": [
+        {"capability": "workspace.read", "resource_scope": "*"}
+      ],
+      "allowed_tools": ["fake.progress", "artifact.publish"],
+      "risk_class": "read_only"
+    },
+    {
+      "node_id": "verify",
+      "agent_id": "fake_success_agent",
+      "objective": "验证前置结果",
+      "depends_on": ["knowledge", "research"],
+      "required_artifacts": ["demo_result"],
+      "capabilities": [
+        {"capability": "workspace.read", "resource_scope": "*"}
+      ],
+      "allowed_tools": ["fake.progress", "artifact.publish"],
+      "risk_class": "read_only"
+    }
+  ]
+}

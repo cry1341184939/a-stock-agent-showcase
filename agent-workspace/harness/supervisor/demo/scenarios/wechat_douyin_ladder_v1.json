@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "scenario_id": "wechat_douyin_ladder_v1",
+  "title": "微信抖音证据到龙头梯队发布",
+  "goal": "读取正式研究证据与实时行情，自主生成、验收并原子发布龙头连板梯队",
+  "parent_capabilities": [
+    {"capability": "research.read", "resource_scope": "*"},
+    {"capability": "research.report.write", "resource_scope": "research/reports/*"},
+    {"capability": "workspace.read", "resource_scope": "*"}
+  ],
+  "parent_tools": [
+    "leader.ladder.context.read",
+    "leader.ladder.synthesize",
+    "leader.ladder.verify",
+    "research.report.publish",
+    "workspace.snapshot.read"
+  ],
+  "nodes": [
+    {
+      "node_id": "ladder_context",
+      "agent_id": "ladder_synthesis_agent",
+      "task_type": "leader_ladder_context",
+      "objective": "聚合当日视频证据、行情和历史梯队",
+      "depends_on": [],
+      "required_artifacts": ["leader_ladder_context"],
+      "capabilities": [
+        {"capability": "research.read", "resource_scope": "*"}
+      ],
+      "allowed_tools": ["leader.ladder.context.read"],
+      "risk_class": "read_only",
+      "budget": {
+        "max_seconds": 120,
+        "max_attempts": 1,
+        "max_model_calls": 0,
+        "max_parallel_tools": 1
+      }
+    },
+    {
+      "node_id": "ladder_synthesis",
+      "agent_id": "ladder_synthesis_agent",
+      "task_type": "leader_ladder_synthesis",
+      "objective": "结合证据、历史知识和实时行情自主生成梯队候选",
+      "depends_on": ["ladder_context"],
+      "required_artifacts": ["leader_ladder_candidate"],
+      "capabilities": [
+        {"capability": "research.read", "resource_scope": "*"}
+      ],
+      "allowed_tools": ["leader.ladder.synthesize"],
+      "risk_class": "sandbox",
+      "budget": {
+        "max_seconds": 900,
+        "max_attempts": 1,
+        "max_model_calls": 1,
+        "max_parallel_tools": 1
+      }
+    },
+    {
+      "node_id": "ladder_verify",
+      "agent_id": "ladder_verification_agent",
+      "task_type": "leader_ladder_verification",
+      "objective": "独立核验梯队候选的证据、代码和观察边界",
+      "depends_on": ["ladder_context", "ladder_synthesis"],
+      "required_artifacts": ["leader_ladder_verification_report"],
+      "capabilities": [
+        {"capability": "research.read", "resource_scope": "*"}
+      ],
+      "allowed_tools": ["leader.ladder.verify"],
+      "risk_class": "read_only",
+      "budget": {
+        "max_seconds": 120,
+        "max_attempts": 1,
+        "max_model_calls": 0,
+        "max_parallel_tools": 1
+      }
+    },
+    {
+      "node_id": "ladder_publish",
+      "agent_id": "ladder_publisher_agent",
+      "task_type": "leader_ladder_publish",
+      "objective": "原子发布梯队快照并写研究事件",
+      "depends_on": ["ladder_context", "ladder_synthesis", "ladder_verify"],
+      "required_artifacts": ["ladder_publish_result"],
+      "capabilities": [
+        {"capability": "research.read", "resource_scope": "*"},
+        {"capability": "research.report.write", "resource_scope": "research/reports/*"}
+      ],
+      "allowed_tools": ["research.report.publish"],
+      "risk_class": "sandbox",
+      "budget": {
+        "max_seconds": 120,
+        "max_attempts": 1,
+        "max_model_calls": 0,
+        "max_parallel_tools": 1
+      }
+    },
+    {
+      "node_id": "summary",
+      "agent_id": "main_agent",
+      "task_type": "main_summary",
+      "objective": "汇总梯队发布结果和微信简报",
+      "depends_on": ["ladder_publish"],
+      "required_artifacts": ["document_result"],
+      "capabilities": [
+        {"capability": "workspace.read", "resource_scope": "*"},
+        {"capability": "research.read", "resource_scope": "*"}
+      ],
+      "allowed_tools": ["workspace.snapshot.read"],
+      "risk_class": "read_only",
+      "budget": {
+        "max_seconds": 60,
+        "max_attempts": 1,
+        "max_model_calls": 0,
+        "max_parallel_tools": 1
+      }
+    }
+  ]
+}

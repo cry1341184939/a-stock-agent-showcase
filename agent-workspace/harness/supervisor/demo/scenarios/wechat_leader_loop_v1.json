@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "scenario_id": "wechat_leader_loop_v1",
+  "title": "微信龙头研究只读闭环",
+  "goal": "生成抖音证据、龙头候选、独立验收和主Agent汇总",
+  "parent_capabilities": [
+    {"capability": "workspace.read", "resource_scope": "*"},
+    {"capability": "research.read", "resource_scope": "*"},
+    {"capability": "research.sandbox.write", "resource_scope": "research_sandbox.db"},
+    {"capability": "knowledge.read", "resource_scope": "*"},
+    {"capability": "knowledge.candidate.write", "resource_scope": "wiki/*"},
+    {"capability": "strategy.candidate.write", "resource_scope": "leader_sandbox/*"}
+  ],
+  "parent_tools": [
+    "research.batch.read",
+    "data.broker.query",
+    "wiki.candidate.write",
+    "leader.candidate.write",
+    "leader.verify",
+    "workspace.snapshot.read"
+  ],
+  "nodes": [
+    {
+      "node_id": "evidence",
+      "agent_id": "research_agent",
+      "task_type": "research_batch",
+      "objective": "生成抖音证据候选",
+      "depends_on": [],
+      "required_artifacts": ["research_batch_candidate"],
+      "capabilities": [
+        {"capability": "research.read", "resource_scope": "*"},
+        {"capability": "research.sandbox.write", "resource_scope": "research_sandbox.db"}
+      ],
+      "allowed_tools": ["research.batch.read"],
+      "risk_class": "sandbox"
+    },
+    {
+      "node_id": "snapshot",
+      "agent_id": "knowledge_agent",
+      "task_type": "data_snapshot",
+      "objective": "读取固定数据快照",
+      "depends_on": [],
+      "required_artifacts": ["data_snapshot"],
+      "capabilities": [
+        {"capability": "research.read", "resource_scope": "*"}
+      ],
+      "allowed_tools": ["data.broker.query"],
+      "risk_class": "read_only"
+    },
+    {
+      "node_id": "knowledge",
+      "agent_id": "knowledge_agent",
+      "task_type": "knowledge_candidate",
+      "objective": "生成带引用的Wiki候选",
+      "depends_on": ["evidence", "snapshot"],
+      "required_artifacts": ["knowledge_update_candidate"],
+      "capabilities": [
+        {"capability": "research.read", "resource_scope": "*"},
+        {"capability": "knowledge.read", "resource_scope": "*"},
+        {"capability": "knowledge.candidate.write", "resource_scope": "wiki/*"}
+      ],
+      "allowed_tools": ["wiki.candidate.write"],
+      "risk_class": "sandbox"
+    },
+    {
+      "node_id": "leader",
+      "agent_id": "leader_strategy_agent",
+      "task_type": "leader_strategy_candidate",
+      "objective": "生成龙头观察候选",
+      "depends_on": ["evidence", "knowledge"],
+      "required_artifacts": ["leader_prediction_candidate"],
+      "capabilities": [
+        {"capability": "research.read", "resource_scope": "*"},
+        {"capability": "strategy.candidate.write", "resource_scope": "leader_sandbox/*"}
+      ],
+      "allowed_tools": ["leader.candidate.write"],
+      "risk_class": "sandbox"
+    },
+    {
+      "node_id": "verification",
+      "agent_id": "leader_verification_agent",
+      "task_type": "leader_verification",
+      "objective": "独立验收龙头候选",
+      "depends_on": ["leader"],
+      "required_artifacts": ["verification_report"],
+      "capabilities": [
+        {"capability": "research.read", "resource_scope": "*"},
+        {"capability": "strategy.candidate.write", "resource_scope": "leader_sandbox/*"}
+      ],
+      "allowed_tools": ["leader.verify"],
+      "risk_class": "read_only"
+    },
+    {
+      "node_id": "summary",
+      "agent_id": "main_agent",
+      "task_type": "main_summary",
+      "objective": "汇总候选、验收和缺失",
+      "depends_on": ["leader", "verification"],
+      "required_artifacts": ["document_result"],
+      "capabilities": [
+        {"capability": "workspace.read", "resource_scope": "*"},
+        {"capability": "research.read", "resource_scope": "*"}
+      ],
+      "allowed_tools": ["workspace.snapshot.read"],
+      "risk_class": "read_only"
+    }
+  ]
+}
